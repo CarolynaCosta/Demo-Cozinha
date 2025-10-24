@@ -1,27 +1,123 @@
-#container {
+ion-header {
+  --background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.titulo {
+  font-weight: 700;
+  color: #ffffff;
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+ion-content {
+  --background: #fafafa;
+  padding: 16px;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
-  color: #8c8c8c;
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+    color: #000;
+    padding-left: 8px;
+  }
 
-  margin: 0;
+  .search-icon,
+  .clear-icon {
+    font-size: 22px;
+    color: #666;
+    cursor: pointer;
+  }
 }
 
-#container a {
-  text-decoration: none;
+.image-container {
+  text-align: center;
+  margin-top: 16px;
+
+  img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .clear-btn {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+}
+
+.resultado {
+  text-align: center;
+  margin: 20px 0;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 16px;
+    color: #444;
+  }
+}
+
+.loading {
+  text-align: center;
+  margin-top: 20px;
+
+  p {
+    color: #666;
+    margin-top: 8px;
+  }
+}
+
+.receitas {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+
+    &:hover {
+      transform: scale(1.02);
+    }
+
+    img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    .info {
+      padding: 8px 10px;
+
+      h3 {
+        font-size: 15px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      p {
+        font-size: 13px;
+        color: #777;
+      }
+    }
+  }
 }

@@ -1,0 +1,11 @@
+{
+  "/clarifai": {
+    "target": "https://api.clarifai.com",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/clarifai": ""
+    }
+  }
+}

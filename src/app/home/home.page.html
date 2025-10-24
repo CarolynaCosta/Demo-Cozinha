@@ -1,20 +1,69 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header class="header">
+  <ion-toolbar color="light">
+    <ion-title class="titulo">Cozinha 🔍</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" color="light">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <!-- Campo de busca -->
+  <div class="search-bar">
+    <ion-icon name="search-outline" class="search-icon"></ion-icon>
+    <input
+      type="text"
+      [(ngModel)]="termoBusca"
+      placeholder="Buscar receita..."
+      (keyup.enter)="buscarReceitas()"
+    />
+    <ion-icon
+      *ngIf="termoBusca"
+      name="close-outline"
+      class="clear-icon"
+      (click)="limparImagem()"
+    ></ion-icon>
   </div>
+
+  <!-- Botão de buscar -->
+  <ion-button expand="block" color="warning" (click)="buscarReceitas()">
+    Buscar receitas
+  </ion-button>
+
+  <!-- Imagem capturada -->
+  <div class="image-container" *ngIf="imagemBase64">
+    <img [src]="'data:image/jpeg;base64,' + imagemBase64" />
+    <ion-button color="medium" fill="clear" class="clear-btn" (click)="limparImagem()">
+      <ion-icon name="trash-outline"></ion-icon>
+      Limpar imagem
+    </ion-button>
+  </div>
+
+  <!-- Resultado da IA -->
+  <div class="resultado" *ngIf="resultado">
+    <h2>🍽️ Ingrediente detectado:</h2>
+    <p>{{ resultado }}</p>
+  </div>
+
+  <!-- Carregando -->
+  <div *ngIf="buscando" class="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Analisando imagem...</p>
+  </div>
+
+  <!-- Lista de receitas -->
+  <div class="receitas" *ngIf="receitas.length > 0">
+    <div class="card" *ngFor="let receita of receitas">
+      <img [src]="receita.imagem" alt="{{ receita.nome }}" />
+      <div class="info">
+        <h3>{{ receita.nome }}</h3>
+        <p>{{ receita.ingredientes.join(', ') }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão flutuante de câmera -->
+  <ion-fab vertical="bottom" horizontal="center" slot="fixed">
+    <ion-fab-button color="warning" (click)="tirarFoto()">
+      <ion-icon name="camera-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>
