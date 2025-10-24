@@ -58,7 +58,6 @@ export class HomePage {
     const termo = ingrediente || this.termoBusca.trim();
     if (!termo) return;
 
-    // Função para normalizar (remove acentos e deixa minúsculo)
     const normalizar = (texto: string) =>
       texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -67,8 +66,6 @@ export class HomePage {
     this.http.get<any[]>(`${this.apiReceitas}?ingrediente=${encodeURIComponent(termo)}`).subscribe({
       next: (dados) => {
         const termoNormalizado = normalizar(termo);
-
-        // Filtra as receitas mesmo se tiver acentos diferentes
         this.receitas = dados.filter((r) =>
           Array.isArray(r.ingredientes) &&
           r.ingredientes.some((i: string) =>
